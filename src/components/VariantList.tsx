@@ -11,7 +11,7 @@ const stackOrder: PartType[] = ['fcu', 'barrel', 'compensator', 'slide', 'grip',
 
 function labelForPart(part: Part): string {
   const extra =
-    part.type === 'slide' || part.type === 'barrel' || part.type === 'grip'
+    part.type === 'slide' || part.type === 'barrel'
       ? ` (${part.length_inches.toFixed(1)}in)`
       : ''
   const aftermarketTag = part.source === 'Aftermarket' ? ' [Aftermarket]' : ''

@@ -146,6 +146,9 @@ export function OwnedPartsPicker(props: {
                       <span className="text-[10px] text-[var(--accent)]/80">[Aftermarket]</span>
                     ) : null}
                   </span>
+                  {part.notes ? (
+                    <span className="text-[10px] text-[var(--text)]/70">{part.notes}</span>
+                  ) : null}
                   {isDisabled && conflictReason ? (
                     <span className="text-[10px] text-red-400/80">{conflictReason}</span>
                   ) : null}

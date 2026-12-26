@@ -5,25 +5,30 @@ type SchemaSlide = {
   name: string
   length?: number
   compatible_barrels?: string[]
+  notes?: string
 }
 
 type SchemaBarrel = {
   id: string
   name: string
   length: number
+  notes?: string
 }
 
 type SchemaGrip = {
   id: string
   name: string
   flush_mag_cap?: number
+  notes?: string
 }
 
 type SchemaMagazine = {
   id: string
+  name?: string
   capacity: number
   compatible_grips?: string[]
   fits_grips?: string[]
+  notes?: string
 }
 
 type PlatformSchema = {
@@ -37,7 +42,7 @@ type PlatformSchema = {
 }
 
 function brandForPlatform(platform: string): string {
-  if (platform === 'SIG_P365') return 'Sig Sauer'
+  if (platform.startsWith('SIG_')) return 'Sig Sauer'
   if (platform === 'RUGER_RXM') return 'Ruger'
   return platform
 }
@@ -95,6 +100,7 @@ export function convertFcuSchemaToParts(schema: PlatformSchema): Part[] {
       rail_type: railType,
       source: 'OEM',
       tags: ['OEM'],
+      notes: barrel.notes,
     })
   }
 
@@ -109,6 +115,7 @@ export function convertFcuSchemaToParts(schema: PlatformSchema): Part[] {
       rail_type: railType,
       source: 'OEM',
       tags: ['OEM'],
+      notes: slide.notes,
     })
   }
 
@@ -124,6 +131,7 @@ export function convertFcuSchemaToParts(schema: PlatformSchema): Part[] {
       rail_type: railType,
       source: 'OEM',
       tags: ['OEM'],
+      notes: grip.notes,
     })
   }
 
@@ -132,12 +140,13 @@ export function convertFcuSchemaToParts(schema: PlatformSchema): Part[] {
       id: mag.id,
       type: 'magazine',
       brand,
-      model_family: `${modelFamily} ${mag.capacity}rd`,
+      model_family: mag.name ?? `${modelFamily} ${mag.capacity}rd`,
       fitment_class: fitmentClass,
       length_inches: 0,
       rail_type: railType,
       source: 'OEM',
       tags: ['OEM', `${mag.capacity}rd`],
+      notes: mag.notes,
     })
   }
 

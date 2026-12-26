@@ -1,12 +1,7 @@
-import p365Schema from '../fcu_schemas/p365.json'
-import rxmSchema from '../fcu_schemas/rxm.json'
+import { fcuSchemas } from '../fcu_schemas'
 import { parsePartsCatalog, type Part } from '../../schemas/partSchema'
 import { convertFcuSchemaToParts } from './fromFcuSchema'
 
-const derivedParts = [
-    ...convertFcuSchemaToParts(p365Schema),
-    ...convertFcuSchemaToParts(rxmSchema),
-]
-
-export const partsCatalog: Part[] = parsePartsCatalog(derivedParts)
-
+export const partsCatalog: Part[] = parsePartsCatalog(
+  fcuSchemas.flatMap((schema) => convertFcuSchemaToParts(schema)),
+)

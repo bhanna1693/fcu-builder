@@ -1,5 +1,4 @@
-import p365Schema from '../../data/fcu_schemas/p365.json'
-import rxmSchema from '../../data/fcu_schemas/rxm.json'
+import { fcuSchemas } from '../../data/fcu_schemas'
 
 type SchemaSlide = {
   id: string
@@ -24,6 +23,7 @@ type SchemaMagazine = {
 }
 
 type PlatformSchema = {
+  pairing_basis?: string
   components: {
     slides: SchemaSlide[]
     barrels: SchemaBarrel[]
@@ -33,7 +33,7 @@ type PlatformSchema = {
 }
 
 function getSchemas(): PlatformSchema[] {
-  return [p365Schema as PlatformSchema, rxmSchema as PlatformSchema]
+  return fcuSchemas
 }
 
 function buildSlideBarrelPairSet(): Set<string> {
@@ -51,9 +51,6 @@ function buildSlideBarrelPairSet(): Set<string> {
 function buildGripMagazinePairSet(): Set<string> {
   const pairs = new Set<string>()
   for (const schema of getSchemas()) {
-    const magsById = new Map<string, SchemaMagazine>()
-    for (const mag of schema.components.magazines) magsById.set(mag.id, mag)
-
     for (const grip of schema.components.grip_modules) {
       for (const magId of grip.compatible_mags ?? []) {
         pairs.add(`${grip.id}::${magId}`)
@@ -65,12 +62,6 @@ function buildGripMagazinePairSet(): Set<string> {
       for (const gripId of gripIds) {
         pairs.add(`${gripId}::${mag.id}`)
       }
-    }
-
-    // Keep only grip/mag pairs where both IDs are known.
-    for (const pair of Array.from(pairs)) {
-      const [, magId] = pair.split('::')
-      if (!magsById.has(magId)) continue
     }
   }
   return pairs
@@ -128,4 +119,15 @@ export function hasSlideGripSchemaRule(slideId: string, gripId: string): boolean
 
 export function hasKnownSlideGripSchemaIds(slideId: string, gripId: string): boolean {
   return knownSchemaSlideIds.has(slideId) && knownSchemaGripIds.has(gripId)
+}
+
+const factoryPairingSlideIds = new Set(
+  getSchemas()
+    .filter((schema) => schema.pairing_basis === 'factory_configurations')
+    .flatMap((schema) => schema.components.slides.map((slide) => slide.id)),
+)
+
+/** True when a missing pair means "not a factory configuration" rather than a known misfit. */
+export function isFactoryPairingSlide(slideId: string): boolean {
+  return factoryPairingSlideIds.has(slideId)
 }

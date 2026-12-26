@@ -5,7 +5,6 @@ export type PresetId =
   | 'p365_standard'
   | 'p365_x'
   | 'p365_xl'
-  | 'p365_xmacro_tacops'
   | 'p365_xmacro_comp'
   | 'p365_fuse'
 
