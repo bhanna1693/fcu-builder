@@ -4,6 +4,7 @@ FCU Builder is a JSON-driven firearm configuration app for exploring compatible 
 
 The app currently includes:
 - SIG P365 family
+- SIG P385 family (Compact, Carry, Full, Comp, MACH3D)
 - Ruger RXM family
 
 Compatibility is driven from schema JSON files (source of truth), and the UI enforces a guided selection flow.
@@ -25,9 +26,16 @@ Compatibility is driven from schema JSON files (source of truth), and the UI enf
 
 Compatibility data lives in:
 - `src/data/fcu_schemas/p365.json`
+- `src/data/fcu_schemas/p385.json`
 - `src/data/fcu_schemas/rxm.json`
 
 The TypeScript logic converts these schemas into runtime parts and applies generic validation using schema-defined compatibility pairs.
+
+To add a family, create its JSON file and register it in `src/data/fcu_schemas/index.ts`.
+
+The P385 file lists only the slide, barrel and grip pairings SIG ships, because SIG has not published a
+cross-model fit chart. Other P385 combinations are blocked as "not factory-confirmed", which does not mean
+they are known not to fit. P385 magazines are P320-pattern; no other P320 or P365 parts are listed as fitting.
 
 ## Getting started
 

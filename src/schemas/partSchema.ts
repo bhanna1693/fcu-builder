@@ -40,6 +40,7 @@ export const partSchema = z
 
     source: partSourceSchema.default('OEM'),
     tags: z.array(z.string()).optional().default([]),
+    notes: z.string().optional(),
 
     // Compensator special-case overrides.
     required_barrel_length_inches: z.number().finite().optional(),
@@ -97,6 +98,7 @@ export const partJsonSchema = {
     rail_type: { type: 'string', minLength: 1 },
     source: { type: 'string', enum: ['OEM', 'Aftermarket'] },
     tags: { type: 'array', items: { type: 'string' } },
+    notes: { type: 'string' },
 
     required_barrel_length_inches: { type: 'number' },
     effective_slide_length_delta_inches: { type: 'number' },

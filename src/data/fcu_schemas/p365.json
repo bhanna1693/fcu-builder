@@ -12,11 +12,9 @@
         "optic_footprint": "rmsc_shield",
         "compatible_grips": [
           "gr_x",
-          "gr_xl",
-          "gr_macro",
-          "gr_fuse"
+          "gr_xl"
         ],
-        "notes": "Standard 3.1-inch slide configuration."
+        "notes": "Standard 3.1-inch slide. SIG requires an XL or XMACRO length slide on Macro-size grips."
       },
       {
         "id": "sl_365_xl",
@@ -32,7 +30,7 @@
           "gr_macro",
           "gr_fuse"
         ],
-        "notes": "Full 3.7-inch rifling; standard on XL and Macro Tacops models."
+        "notes": "3.7-inch slide used on the XL and non-compensated XMACRO."
       },
       {
         "id": "sl_365_xl_comp",
@@ -104,6 +102,7 @@
         "compatible_mags": [
           "mg_10",
           "mg_12",
+          "mg_15",
           "mg_17",
           "mg_21"
         ]
@@ -115,6 +114,7 @@
         "flush_mag_cap": 12,
         "compatible_mags": [
           "mg_12",
+          "mg_15",
           "mg_17",
           "mg_21"
         ]
@@ -156,7 +156,16 @@
           "gr_x",
           "gr_xl"
         ],
-        "notes": "Flush in XL; extended in Micro. Will not seat in Macro."
+        "notes": "Flush in XL (remove the base plate sleeve); extended in Micro. Will not seat in Macro."
+      },
+      {
+        "id": "mg_15",
+        "capacity": 15,
+        "compatible_grips": [
+          "gr_x",
+          "gr_xl"
+        ],
+        "notes": "Extended in Micro and XL using the matching base plate. Will not seat in Macro or Fuse."
       },
       {
         "id": "mg_17",
@@ -167,7 +176,7 @@
           "gr_macro",
           "gr_fuse"
         ],
-        "notes": "Flush in Macro; extended in others. Requires baseplate sleeves for Micro/XL."
+        "notes": "Flush in Macro; extended in Micro and XL using the matching floor plate."
       },
       {
         "id": "mg_21",
@@ -178,7 +187,7 @@
           "gr_macro",
           "gr_fuse"
         ],
-        "notes": "Extended in all grip modules."
+        "notes": "Extended in all grip modules; leaves a gap at the base plate in Micro and XL."
       }
     ]
   }

@@ -1,5 +1,6 @@
 import { partsCatalog } from './data/parts/partsCatalog'
 import { p365Presets } from './presets/p365Presets'
+import { p385Presets } from './presets/p385Presets'
 import { rxmPresets } from './presets/rxmPresets'
 import { useConfigStore } from './store/configStore'
 import { FCUFamilyPicker } from './components/FCUFamilyPicker'
@@ -7,7 +8,7 @@ import { OwnedPartsPicker } from './components/OwnedPartsPicker'
 import { VariantList } from './components/VariantList'
 import type { PartType } from './schemas/partSchema'
 
-const allPresets = [...p365Presets, ...rxmPresets]
+const allPresets = [...p365Presets, ...p385Presets, ...rxmPresets]
 
 function App() {
   const parts = partsCatalog

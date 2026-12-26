@@ -1,0 +1,124 @@
+{
+  "platform": "SIG_P385",
+  "pairing_basis": "factory_configurations",
+  "notes": "Only slide/barrel/grip pairings SIG ships are listed. SIG describes slides, barrels and MagStraps as interchangeable but has not published a cross-model fit chart. P320 and P365 slides, barrels and grip modules do not fit.",
+  "components": {
+    "slides": [
+      {
+        "id": "sl_385_std",
+        "name": "P385 Compact / Carry Slide",
+        "length": 4.0,
+        "compatible_barrels": ["br_385_40"],
+        "optic_footprint": "sig_loc_pro",
+        "compatible_grips": ["gr_385_compact", "gr_385_carry"],
+        "notes": "Length shown is the barrel length; SIG does not publish slide length."
+      },
+      {
+        "id": "sl_385_full",
+        "name": "P385-FULL Slide",
+        "length": 4.7,
+        "compatible_barrels": ["br_385_47"],
+        "optic_footprint": "sig_loc_pro",
+        "compatible_grips": ["gr_385_full"],
+        "notes": "Length shown is the barrel length; SIG does not publish slide length."
+      },
+      {
+        "id": "sl_385_comp",
+        "name": "P385-COMP Slide",
+        "length": 4.0,
+        "compatible_barrels": ["br_385_40_comp"],
+        "optic_footprint": "sig_loc_pro",
+        "compatible_grips": ["gr_385_full"],
+        "notes": "Compensator is built into the slide, ahead of the barrel. Length shown is the barrel length."
+      },
+      {
+        "id": "sl_385_mach3d",
+        "name": "P385-MACH3D Slide",
+        "length": 3.9,
+        "compatible_barrels": ["br_385_39_mach3d"],
+        "optic_footprint": "sig_loc_pro",
+        "compatible_grips": ["gr_385_full"],
+        "notes": "Length shown is the barrel length; SIG does not publish slide length."
+      }
+    ],
+    "barrels": [
+      {
+        "id": "br_385_40",
+        "name": "P385 4.0-inch Barrel",
+        "length": 4.0,
+        "compatible_slides": ["sl_385_std"],
+        "threaded": false
+      },
+      {
+        "id": "br_385_40_comp",
+        "name": "P385-COMP 4.0-inch Barrel",
+        "length": 4.0,
+        "compatible_slides": ["sl_385_comp"],
+        "threaded": false,
+        "notes": "Listed separately because SIG has not said it interchanges with the Compact / Carry barrel."
+      },
+      {
+        "id": "br_385_47",
+        "name": "P385 4.7-inch Barrel",
+        "length": 4.7,
+        "compatible_slides": ["sl_385_full"],
+        "threaded": false
+      },
+      {
+        "id": "br_385_39_mach3d",
+        "name": "P385-MACH3D 3.9-inch Barrel + Compensator",
+        "length": 3.9,
+        "compatible_slides": ["sl_385_mach3d"],
+        "threaded": true,
+        "notes": "Includes the MACH3D compensator. SIG's spec table says 3.9 in; its marketing copy rounds to 4 in."
+      }
+    ],
+    "grip_modules": [
+      {
+        "id": "gr_385_compact",
+        "name": "P385 Compact Grip (15rd MagStrap)",
+        "rail_type": "m1913_picatinny",
+        "flush_mag_cap": 15,
+        "compatible_mags": ["mg_385_15", "mg_385_17", "mg_385_21"]
+      },
+      {
+        "id": "gr_385_carry",
+        "name": "P385 Carry Grip (17rd MagStrap)",
+        "rail_type": "m1913_picatinny",
+        "flush_mag_cap": 17,
+        "compatible_mags": ["mg_385_17", "mg_385_21"],
+        "notes": "A MagStrap change converts the grip length from 17rd to 15rd flush; pick the Compact grip for that setup."
+      },
+      {
+        "id": "gr_385_full",
+        "name": "P385 Full / Comp / MACH3D Grip (17rd MagStrap)",
+        "rail_type": "m1913_picatinny",
+        "flush_mag_cap": 17,
+        "compatible_mags": ["mg_385_17", "mg_385_21"]
+      }
+    ],
+    "magazines": [
+      {
+        "id": "mg_385_15",
+        "name": "P320-pattern 9mm 15rd",
+        "capacity": 15,
+        "compatible_grips": ["gr_385_compact"],
+        "notes": "Flush in Compact; too short for 17rd-length grips."
+      },
+      {
+        "id": "mg_385_17",
+        "name": "P320-pattern 9mm 17rd",
+        "capacity": 17,
+        "compatible_grips": ["gr_385_compact", "gr_385_carry", "gr_385_full"],
+        "notes": "Extended in Compact. Older P320 magazines with the round base pad require removing the P385 metal magwell."
+      },
+      {
+        "id": "mg_385_21",
+        "name": "P320-pattern 9mm 21rd",
+        "capacity": 21,
+        "compatible_grips": ["gr_385_compact", "gr_385_carry", "gr_385_full"],
+        "notes": "Extended in all grips. Older P320 magazines with the round base pad require removing the P385 metal magwell."
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import {
   hasKnownSlideBarrelSchemaIds,
   hasSlideGripSchemaRule,
   hasSlideBarrelSchemaRule,
+  isFactoryPairingSlide,
 } from './schemaRelations'
 
 export const OVERHANG_TOLERANCE_IN = 0.05
@@ -96,7 +97,9 @@ export function assertBarrelSlideLengthCompatible(args: {
     return {
       severity: 'error',
       code: 'barrel_slide_length_mismatch',
-      message: `Error: ${args.barrel.model_family} cannot fit in ${args.slide.model_family}.`,
+      message: isFactoryPairingSlide(args.slide.id)
+        ? `${args.barrel.model_family} is not a factory-confirmed fit in ${args.slide.model_family}.`
+        : `Error: ${args.barrel.model_family} cannot fit in ${args.slide.model_family}.`,
     }
   }
 
@@ -152,7 +155,9 @@ export function assertGripOverhangCompatible(args: {
       {
         severity: 'error',
         code: 'grip_overhang',
-        message: `Error: ${args.slide.model_family} is not compatible with ${args.grip.model_family}.`,
+        message: isFactoryPairingSlide(args.slide.id)
+          ? `${args.slide.model_family} is not a factory-confirmed fit on ${args.grip.model_family}.`
+          : `Error: ${args.slide.model_family} is not compatible with ${args.grip.model_family}.`,
       },
     ]
   }
