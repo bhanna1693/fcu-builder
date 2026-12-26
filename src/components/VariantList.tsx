@@ -151,7 +151,7 @@ export function VariantList() {
                   .filter((i) => i.severity === 'error')
                   .slice(0, 4)
                   .map((issue) => (
-                    <div key={issue.code + issue.message} className="text-[11px] text-red-100/90">
+                    <div key={issue.code + issue.message} className="text-xs text-red-700 dark:text-red-300">
                       {issue.message}
                     </div>
                   ))}
