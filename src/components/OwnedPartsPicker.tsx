@@ -135,12 +135,12 @@ export function OwnedPartsPicker(props: {
                 className={[
                   'flex items-center justify-between gap-3 rounded-lg border px-3 py-2',
                   isDisabled
-                    ? 'cursor-not-allowed border-[var(--border)]/30 bg-black/5 opacity-40'
+                    ? 'cursor-not-allowed border-dashed border-[var(--border)] bg-black/5'
                     : 'cursor-pointer border-[var(--border)]/50 bg-black/5 hover:border-[var(--border)]',
                 ].join(' ')}
               >
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className="text-xs text-[var(--text-h)]">
+                  <span className={isDisabled ? 'text-xs text-[var(--text)]' : 'text-xs text-[var(--text-h)]'}>
                     {part.model_family}{' '}
                     {part.source === 'Aftermarket' ? (
                       <span className="text-[10px] text-[var(--accent)]/80">[Aftermarket]</span>
@@ -150,7 +150,7 @@ export function OwnedPartsPicker(props: {
                     <span className="text-[10px] text-[var(--text)]/70">{part.notes}</span>
                   ) : null}
                   {isDisabled && conflictReason ? (
-                    <span className="text-[10px] text-red-400/80">{conflictReason}</span>
+                    <span className="text-xs text-red-700 dark:text-red-300">{conflictReason}</span>
                   ) : null}
                 </div>
                 <input
