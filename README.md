@@ -21,6 +21,12 @@ Compatibility is driven from schema JSON files (source of truth), and the UI enf
 - Disable incompatible options at selection time.
 - Show build compatibility status and current selected build card.
 - Provide one-click presets for common configurations.
+- Show the build in a 3D preview that updates as parts are picked. Drag to rotate, spin it, or take it apart.
+
+## 3D preview
+
+The models are drawn in code with three.js from the look-only sizes in `src/lib/visuals/partVisuals.ts`.
+They are approximate and never affect compatibility. A new part needs an entry there; a test fails without one.
 
 ## Live site
 

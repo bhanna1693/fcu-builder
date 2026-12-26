@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { partsCatalog } from './data/parts/partsCatalog'
 import { p365Presets } from './presets/p365Presets'
 import { p385Presets } from './presets/p385Presets'
@@ -7,6 +8,11 @@ import { FCUFamilyPicker } from './components/FCUFamilyPicker'
 import { OwnedPartsPicker } from './components/OwnedPartsPicker'
 import { VariantList } from './components/VariantList'
 import type { PartType } from './schemas/partSchema'
+
+// Loaded separately so the 3D library does not delay the rest of the page.
+const BuildViewer = lazy(() =>
+  import('./components/BuildViewer').then((module) => ({ default: module.BuildViewer })),
+)
 
 const allPresets = [...p365Presets, ...p385Presets, ...rxmPresets]
 
@@ -59,7 +65,7 @@ function App() {
       </header>
 
       <main className="mx-auto mt-6 max-w-6xl">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-[360px_1fr]">
+        <div className="flex flex-col gap-4 md:grid md:grid-cols-[360px_1fr]">
           <div className="space-y-4">
             <FCUFamilyPicker />
 
@@ -71,7 +77,21 @@ function App() {
             {hasCompensators ? <OwnedPartsPicker type="compensator" title="Compensators (Optional)" /> : null}
           </div>
 
-          <VariantList />
+          {/* The preview stays in view while the parts list scrolls. On phones it comes first. */}
+          <div className="contents md:block md:space-y-4">
+            <div className="sticky top-2 z-10 order-first md:top-4">
+              <Suspense
+                fallback={
+                  <div className="flex h-[272px] items-center justify-center rounded-xl border border-[var(--border)] text-xs md:h-[432px]">
+                    Loading 3D preview...
+                  </div>
+                }
+              >
+                <BuildViewer />
+              </Suspense>
+            </div>
+            <VariantList />
+          </div>
         </div>
       </main>
     </div>
