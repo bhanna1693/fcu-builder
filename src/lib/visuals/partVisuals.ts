@@ -1,3 +1,5 @@
+import type { FinishId } from './finishes'
+
 /**
  * Look-only dimensions for the 3D preview, in approximate inches.
  *
@@ -17,7 +19,8 @@ export type FamilyVisual = {
   gripDepth: number
   /** Backward lean of the grip, as rise over run. */
   rake: number
-  frameColor: number
+  /** The colour the family is usually sold in. */
+  frameFinish: FinishId
   curvedTrigger: boolean
 }
 
@@ -36,7 +39,7 @@ export const familyVisuals: Record<string, FamilyVisual> = {
     frontStrapX: 1.95,
     gripDepth: 1.72,
     rake: 0.3,
-    frameColor: 0x2b2d31,
+    frameFinish: 'black',
     curvedTrigger: false,
   },
   'sig-p385': {
@@ -46,7 +49,7 @@ export const familyVisuals: Record<string, FamilyVisual> = {
     frontStrapX: 2.3,
     gripDepth: 1.95,
     rake: 0.3,
-    frameColor: 0x2b2d31,
+    frameFinish: 'black',
     curvedTrigger: false,
   },
   'ruger-rxm': {
@@ -56,7 +59,7 @@ export const familyVisuals: Record<string, FamilyVisual> = {
     frontStrapX: 2.2,
     gripDepth: 1.98,
     rake: 0.38,
-    frameColor: 0x53575c,
+    frameFinish: 'grey',
     curvedTrigger: true,
   },
 }

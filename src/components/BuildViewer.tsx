@@ -9,6 +9,7 @@ const buttonClass =
 
 export function BuildViewer() {
   const config = useConfigStore((s) => s.config)
+  const finish = useConfigStore((s) => s.finish)
   const getPartById = useConfigStore((s) => s.getPartById)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -40,6 +41,10 @@ export function BuildViewer() {
     const ids = [fcuId, gripId, slideId, barrelId, magazineId].filter((id) => id !== undefined)
     sceneRef.current?.setParts(family, ids)
   }, [fcuId, gripId, slideId, barrelId, magazineId, getPartById])
+
+  useEffect(() => {
+    sceneRef.current?.setFinish(fcuId ? getPartById(fcuId)?.fitment_class : undefined, finish)
+  }, [fcuId, finish, getPartById])
 
   useEffect(() => sceneRef.current?.setExploded(exploded), [exploded])
   useEffect(() => sceneRef.current?.setSpinning(spinning), [spinning])

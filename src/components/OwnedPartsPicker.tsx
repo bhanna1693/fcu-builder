@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { Part, PartType } from '../schemas/partSchema'
 import { useConfigStore } from '../store/configStore'
 import { partsCatalog } from '../data/parts/partsCatalog'
@@ -91,6 +91,8 @@ export function OwnedPartsPicker(props: {
   const ownedIdsForType = ownedPartIdsByType[type]
   const ownedIds = ownedIdsForType ?? []
 
+  const [showBlocked, setShowBlocked] = useState(false)
+
   // Compute conflict reasons for every candidate up front so the render is simple.
   const conflictReasonById = useMemo(() => {
     if (!fcuId) return new Map<string, string | null>()
@@ -110,66 +112,84 @@ export function OwnedPartsPicker(props: {
     return map
   }, [fcuId, partsOfType, ownedIdsForType, type, ownedPartIdsByType])
 
+  const isBlocked = (part: Part) => part.id !== ownedIds[0] && (conflictReasonById.get(part.id) ?? null) !== null
+  const available = partsOfType.filter((part) => !isBlocked(part))
+  const blocked = partsOfType.filter(isBlocked)
+  const dependencyReason = missingDependencyReason(type, ownedPartIdsByType)
+
+  const renderPart = (part: Part) => {
+    const checked = ownedIds[0] === part.id
+    const isDisabled = isBlocked(part)
+    const conflictReason = conflictReasonById.get(part.id) ?? null
+
+    return (
+      <label
+        key={part.id}
+        className={[
+          'flex items-center justify-between gap-3 rounded-lg border px-3 py-2',
+          isDisabled
+            ? 'cursor-not-allowed border-dashed border-[var(--border)] bg-black/5'
+            : checked
+              ? 'cursor-pointer border-[var(--accent-border)] bg-[var(--accent-bg)]'
+              : 'cursor-pointer border-[var(--border)] bg-black/5 hover:border-[var(--accent-border)]',
+        ].join(' ')}
+      >
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className={isDisabled ? 'text-xs text-[var(--text)]' : 'text-xs text-[var(--text-h)]'}>
+            {part.model_family}{' '}
+            {part.source === 'Aftermarket' ? (
+              <span className="text-[10px] text-[var(--accent)]/80">[Aftermarket]</span>
+            ) : null}
+          </span>
+          {part.notes ? <span className="text-xs text-[var(--text)]">{part.notes}</span> : null}
+          {isDisabled && !dependencyReason ? (
+            <span className="text-xs text-red-700 dark:text-red-300">{conflictReason}</span>
+          ) : null}
+        </div>
+        <input
+          type="radio"
+          name={`part-${type}`}
+          checked={checked}
+          disabled={isDisabled}
+          onChange={() => {
+            if (!isDisabled) setOwnedPartId(type, part.id, true)
+          }}
+          className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+        />
+      </label>
+    )
+  }
+
   return (
     <section className="rounded-xl border border-[var(--border)]/80 bg-white/5 p-4">
-      <div className="text-sm font-semibold text-[var(--text-h)]">{title}</div>
-      <div className="mt-1 text-xs text-[var(--text)]/80">Choose one part. Incompatible options are disabled.</div>
+      <h2 className="text-sm font-semibold text-[var(--text-h)]">{title}</h2>
 
       {!fcuId ? (
-        <div className="mt-3 text-xs text-[var(--text)]/70">Select an FCU family to see compatible parts.</div>
+        <div className="mt-1 text-xs text-[var(--text)]">Select an FCU family to see its parts.</div>
       ) : (
         <div className="mt-3 space-y-2">
           {partsOfType.length === 0 ? (
-            <div className="text-xs text-[var(--text)]/70">No parts found for this FCU family yet.</div>
+            <div className="text-xs text-[var(--text)]">No parts found for this FCU family yet.</div>
           ) : null}
-          {partsOfType.map((part) => {
-            const selectedId = ownedIds[0]
-            const checked = selectedId === part.id
-            const conflictReason = conflictReasonById.get(part.id) ?? null
-            const isDisabled = !checked && conflictReason !== null
-
-            return (
-              <label
-                key={part.id}
-                title={conflictReason ?? part.fitment_class}
-                className={[
-                  'flex items-center justify-between gap-3 rounded-lg border px-3 py-2',
-                  isDisabled
-                    ? 'cursor-not-allowed border-dashed border-[var(--border)] bg-black/5'
-                    : 'cursor-pointer border-[var(--border)]/50 bg-black/5 hover:border-[var(--border)]',
-                ].join(' ')}
-              >
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className={isDisabled ? 'text-xs text-[var(--text)]' : 'text-xs text-[var(--text-h)]'}>
-                    {part.model_family}{' '}
-                    {part.source === 'Aftermarket' ? (
-                      <span className="text-[10px] text-[var(--accent)]/80">[Aftermarket]</span>
-                    ) : null}
-                  </span>
-                  {part.notes ? (
-                    <span className="text-xs text-[var(--text)]">{part.notes}</span>
-                  ) : null}
-                  {isDisabled && conflictReason ? (
-                    <span className="text-xs text-red-700 dark:text-red-300">{conflictReason}</span>
-                  ) : null}
-                </div>
-                <input
-                  type="radio"
-                  name={`part-${type}`}
-                  checked={checked}
-                  disabled={isDisabled}
-                  onChange={() => {
-                    if (!isDisabled) setOwnedPartId(type, part.id, true)
-                  }}
-                  className="h-4 w-4 shrink-0 accent-[var(--accent)]"
-                />
-              </label>
-            )
-          })}
+          {dependencyReason && available.length === 0 ? (
+            <div className="text-xs text-[var(--text)]">{dependencyReason}</div>
+          ) : null}
+          {available.map(renderPart)}
+          {blocked.length > 0 ? (
+            <button
+              type="button"
+              aria-expanded={showBlocked}
+              className="rounded text-xs text-[var(--text)] underline decoration-dotted underline-offset-2 hover:text-[var(--text-h)]"
+              onClick={() => setShowBlocked(!showBlocked)}
+            >
+              {showBlocked ? 'Hide' : 'Show'} {blocked.length} blocked {blocked.length === 1 ? 'option' : 'options'}
+            </button>
+          ) : null}
+          {showBlocked ? blocked.map(renderPart) : null}
           {type === 'compensator' ? (
             <button
               type="button"
-              className="mt-1 text-xs text-[var(--text)]/70 underline decoration-dotted underline-offset-2 hover:text-[var(--text)]"
+              className="block text-xs text-[var(--text)] underline decoration-dotted underline-offset-2 hover:text-[var(--text-h)]"
               onClick={() => setPart(type, undefined)}
             >
               Clear compensator selection

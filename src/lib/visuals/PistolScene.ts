@@ -18,6 +18,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildPartModel, type ModelMaterials } from './buildPartModel'
+import { DEFAULT_SLIDE_FINISH, finishes, type FinishChoice } from './finishes'
 import { familyVisuals, partVisuals, type PartVisual } from './partVisuals'
 
 type Slot = { id: string; group: Group; kind: PartVisual['kind'] }
@@ -68,7 +69,7 @@ export class PistolScene {
   private readonly pistol = new Group()
   private readonly floor: Mesh
   private readonly stipple = createStippleTexture()
-  private readonly materials: ModelMaterials
+  private readonly materials: Record<keyof ModelMaterials, MeshStandardMaterial>
   private readonly resizeObserver: ResizeObserver
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   private readonly container: HTMLElement
@@ -171,9 +172,6 @@ export class PistolScene {
     })
 
     if (familyVisual) {
-      for (const material of [this.materials.frame, this.materials.texture] as MeshStandardMaterial[]) {
-        material.color.setHex(familyVisual.frameColor)
-      }
       for (const id of wanted) {
         if (this.slots.some((slot) => slot.id === id)) continue
         const visual = partVisuals[id]
@@ -185,6 +183,14 @@ export class PistolScene {
       }
       this.centerTarget.x = familyVisual.breechX + 0.75
     }
+    this.invalidate()
+  }
+
+  setFinish(family: string | undefined, finish: FinishChoice) {
+    const frame = finishes[finish.frame ?? (family ? familyVisuals[family]?.frameFinish : undefined) ?? 'black']
+    this.materials.frame.color.setHex(frame.polymer)
+    this.materials.texture.color.setHex(frame.polymer)
+    this.materials.slide.color.setHex(finishes[finish.slide ?? DEFAULT_SLIDE_FINISH].metal)
     this.invalidate()
   }
 

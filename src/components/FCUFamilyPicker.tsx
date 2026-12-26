@@ -44,13 +44,14 @@ export function FCUFamilyPicker() {
 
   return (
     <section className="rounded-xl border border-[var(--border)]/80 bg-white/5 p-4">
-      <div className="text-sm font-semibold text-[var(--text-h)]">FCU Family</div>
-      <div className="mt-1 text-xs text-[var(--text)]/80">
-        Choose the FCU family first; parts are filtered by `fitment_class`.
+      <h2 id="fcu-family" className="text-sm font-semibold text-[var(--text-h)]">FCU Family</h2>
+      <div className="mt-1 text-xs text-[var(--text)]">
+        Start here. Only parts made for this family are listed.
       </div>
 
       <div className="mt-3">
         <select
+          aria-labelledby="fcu-family"
           className="w-full rounded-lg border border-[var(--border)]/80 bg-white/5 px-3 py-2 text-sm text-[var(--text-h)] outline-none focus:border-[var(--accent-border)]"
           value={selectedFamilyKey ?? ''}
           onChange={(e) => {

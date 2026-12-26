@@ -2,6 +2,8 @@ import { create } from 'zustand'
 import type { BuildConfig } from '../lib/compatibility/evaluateCompatibility'
 import { partsCatalog } from '../data/parts/partsCatalog'
 import type { Part, PartType } from '../schemas/partSchema'
+import { parseSharedBuild } from '../lib/share/shareLink'
+import type { FinishChoice } from '../lib/visuals/finishes'
 import { enumerateVariants } from '../lib/compatibility/enumerateVariants'
 
 type OwnedPartsByTypeState = Partial<Record<PartType, string[]>>
@@ -23,9 +25,14 @@ const downstreamTypesByType: Partial<Record<PartType, PartType[]>> = {
 
 export type ConfigState = {
   config: BuildConfig
+  finish: FinishChoice
+  /** The link this page was opened with named parts that had to be left out. */
+  sharedLinkIncomplete: boolean
 
   setPart: (type: PartType, partId: string | undefined) => void
   clearOwned: () => void
+  setFinish: (finish: FinishChoice) => void
+  loadSharedBuild: (search: string) => void
 
   ownedPartIdsByType: OwnedPartsByTypeState
 
@@ -39,6 +46,8 @@ export type ConfigState = {
 
 export const useConfigStore = create<ConfigState>((set, get) => ({
   config: {},
+  finish: {},
+  sharedLinkIncomplete: false,
   ownedPartIdsByType: {},
 
   setPart: (type, partId) => {
@@ -55,6 +64,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
           [key]: partId,
         },
         ownedPartIdsByType: nextOwnedByType,
+        sharedLinkIncomplete: false,
       }
     })
   },
@@ -67,8 +77,26 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         const key = configKeyByType[type]
         nextConfig[key] = undefined
       }
-      return { ownedPartIdsByType: {}, config: nextConfig }
+      return { ownedPartIdsByType: {}, config: nextConfig, sharedLinkIncomplete: false }
     }),
+
+  setFinish: (finish) => set((state) => ({ finish: { ...state.finish, ...finish } })),
+
+  loadSharedBuild: (search) => {
+    const shared = parseSharedBuild(search)
+    if (!shared) return
+    const ownedPartIdsByType: OwnedPartsByTypeState = {}
+    for (const type of Object.keys(configKeyByType) as PartType[]) {
+      const id = shared.config[configKeyByType[type]]
+      if (type !== 'fcu' && id) ownedPartIdsByType[type] = [id]
+    }
+    set({
+      config: shared.config,
+      ownedPartIdsByType,
+      finish: shared.finish,
+      sharedLinkIncomplete: shared.incomplete,
+    })
+  },
 
   getPartById: (id) => partsCatalog.find((p) => p.id === id),
 
@@ -104,6 +132,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
 
       return {
         ownedPartIdsByType: nextOwnedByType,
+        sharedLinkIncomplete: false,
         config: nextConfig,
       }
     })

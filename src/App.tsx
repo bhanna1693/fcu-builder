@@ -1,67 +1,31 @@
 import { lazy, Suspense } from 'react'
 import { partsCatalog } from './data/parts/partsCatalog'
-import { p365Presets } from './presets/p365Presets'
-import { p385Presets } from './presets/p385Presets'
-import { rxmPresets } from './presets/rxmPresets'
-import { useConfigStore } from './store/configStore'
 import { FCUFamilyPicker } from './components/FCUFamilyPicker'
 import { OwnedPartsPicker } from './components/OwnedPartsPicker'
-import { VariantList } from './components/VariantList'
-import type { PartType } from './schemas/partSchema'
+import { PresetBar } from './components/PresetBar'
+import { BuildStatus } from './components/BuildStatus'
+import { FinishPicker } from './components/FinishPicker'
 
 // Loaded separately so the 3D library does not delay the rest of the page.
 const BuildViewer = lazy(() =>
   import('./components/BuildViewer').then((module) => ({ default: module.BuildViewer })),
 )
 
-const allPresets = [...p365Presets, ...p385Presets, ...rxmPresets]
-
 function App() {
   const parts = partsCatalog
 
   const hasCompensators = parts.some((p) => p.type === 'compensator')
-  const setPart = useConfigStore((s) => s.setPart)
-  const clearOwned = useConfigStore((s) => s.clearOwned)
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] p-4">
-      <header className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-[var(--text-h)]">
-              Modular Firearm Configuration Engine
-            </h1>
-            <div className="mt-1 text-sm text-[var(--text)]/80">
-              Select an FCU and build a compatible parts set. Validation runs live.
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {allPresets.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                className="rounded-lg border border-[var(--border)]/80 bg-white/5 px-3 py-2 text-sm text-[var(--text-h)] hover:bg-white/10"
-                title={preset.description}
-                onClick={() => {
-                  clearOwned()
-
-                  if (preset.selections.fcu) {
-                    setPart('fcu', preset.selections.fcu)
-                  }
-
-                  for (const [type, partId] of Object.entries(preset.selections) as Array<[PartType, string | undefined]>) {
-                    if (type === 'fcu') continue
-                    if (!partId) continue
-                    setPart(type, partId)
-                  }
-                }}
-              >
-                {preset.name}
-              </button>
-            ))}
+      <header className="mx-auto max-w-6xl space-y-4">
+        <div>
+          <h1 className="text-2xl font-bold">Modular Firearm Configuration Engine</h1>
+          <div className="mt-1 text-sm text-[var(--text)]">
+            Start from a preset or pick an FCU family, then choose parts that fit.
           </div>
         </div>
+        <PresetBar />
       </header>
 
       <main className="mx-auto mt-6 max-w-6xl">
@@ -90,7 +54,10 @@ function App() {
                 <BuildViewer />
               </Suspense>
             </div>
-            <VariantList />
+            <div className="order-first md:order-none">
+              <BuildStatus />
+            </div>
+            <FinishPicker />
           </div>
         </div>
       </main>
