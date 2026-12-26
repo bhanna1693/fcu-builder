@@ -147,7 +147,7 @@ export function OwnedPartsPicker(props: {
                     ) : null}
                   </span>
                   {part.notes ? (
-                    <span className="text-[10px] text-[var(--text)]/70">{part.notes}</span>
+                    <span className="text-xs text-[var(--text)]">{part.notes}</span>
                   ) : null}
                   {isDisabled && conflictReason ? (
                     <span className="text-xs text-red-700 dark:text-red-300">{conflictReason}</span>
