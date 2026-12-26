@@ -18,8 +18,10 @@ Compatibility is driven from schema JSON files (source of truth), and the UI enf
   3. Barrel
   4. Magazine
   5. Optional compensator
-- Disable incompatible options at selection time.
-- Show build compatibility status and current selected build card.
+- Hide incompatible options behind a "Show blocked options" toggle that explains each one.
+- Show build status and which parts are still needed.
+- Recolour the frame and slide in the preview.
+- Keep the build in the page address, with a button to copy a link to it.
 - Provide one-click presets for common configurations.
 - Show the build in a 3D preview that updates as parts are picked. Drag to rotate, spin it, or take it apart.
 
@@ -80,7 +82,7 @@ Then open the local URL shown by Vite (typically `http://localhost:5173`).
 6. Optionally pick a compensator.
 7. Use presets at the top for quick loading of known builds.
 
-If a selection would produce an invalid combination, the option is disabled and shows the reason.
+If a selection would produce an invalid combination, the option is blocked. Use "Show blocked options" to see it and the reason.
 
 ## Scripts
 
