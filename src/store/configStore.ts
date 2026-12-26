@@ -27,7 +27,6 @@ export type ConfigState = {
   setPart: (type: PartType, partId: string | undefined) => void
   clearOwned: () => void
 
-  ownedPartIds: string[]
   ownedPartIdsByType: OwnedPartsByTypeState
 
   setOwnedPartId: (type: PartType, partId: string, owned: boolean) => void
@@ -41,7 +40,6 @@ export type ConfigState = {
 export const useConfigStore = create<ConfigState>((set, get) => ({
   config: {},
   ownedPartIdsByType: {},
-  ownedPartIds: [],
 
   setPart: (type, partId) => {
     const key = configKeyByType[type]
@@ -51,17 +49,12 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         nextOwnedByType[type] = partId ? [partId] : []
       }
 
-      const nextOwnedPartIds = Array.from(
-        new Set(Object.values(nextOwnedByType).flatMap((ids) => ids ?? [])),
-      )
-
       return {
         config: {
           ...state.config,
           [key]: partId,
         },
         ownedPartIdsByType: nextOwnedByType,
-        ownedPartIds: nextOwnedPartIds,
       }
     })
   },
@@ -74,7 +67,7 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         const key = configKeyByType[type]
         nextConfig[key] = undefined
       }
-      return { ownedPartIdsByType: {}, ownedPartIds: [], config: nextConfig }
+      return { ownedPartIdsByType: {}, config: nextConfig }
     }),
 
   getPartById: (id) => partsCatalog.find((p) => p.id === id),
@@ -97,10 +90,6 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
         }
       }
 
-      const nextOwnedPartIds = Array.from(
-        new Set(Object.values(nextOwnedByType).flatMap((ids) => ids ?? [])),
-      )
-
       const nextConfig: BuildConfig = { ...state.config }
       if (type !== 'fcu') {
         const cfgKey = configKeyByType[type]
@@ -115,7 +104,6 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
 
       return {
         ownedPartIdsByType: nextOwnedByType,
-        ownedPartIds: nextOwnedPartIds,
         config: nextConfig,
       }
     })
