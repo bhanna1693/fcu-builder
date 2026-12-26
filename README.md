@@ -22,6 +22,13 @@ Compatibility is driven from schema JSON files (source of truth), and the UI enf
 - Show build compatibility status and current selected build card.
 - Provide one-click presets for common configurations.
 
+## Live site
+
+https://bhanna1693.github.io/fcu-builder/
+
+Every push to `main` runs lint and tests, then deploys the site with `.github/workflows/deploy.yml`.
+In the repository's Settings → Pages, the source must be set to "GitHub Actions".
+
 ## Source of truth
 
 Compatibility data lives in:
