@@ -123,7 +123,7 @@ describe('schema integrity', () => {
 })
 
 describe('presets', () => {
-  beforeEach(() => useConfigStore.setState({ config: {}, ownedPartIds: [], ownedPartIdsByType: {} }))
+  beforeEach(() => useConfigStore.setState({ config: {}, ownedPartIdsByType: {} }))
 
   for (const preset of [...p365Presets, ...p385Presets, ...rxmPresets]) {
     it(`${preset.id} loads as one buildable variant`, () => {
